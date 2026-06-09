@@ -6,7 +6,7 @@ Usage:
 """
 
 # ruff: noqa: T201, N806, B904, B008, S105
-from __future__ import annotations
+
 
 import argparse
 import datetime
@@ -19,7 +19,7 @@ def build_vulnerable_app():
     import fastapi
     import jwt
     from fastapi import Depends, HTTPException
-    from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+    from fastapi.security import OAuth2PasswordBearer; from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 
     SECRET = "password"
     ALGORITHM = "HS256"
@@ -67,7 +67,7 @@ def build_hardened_app():
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
     from fastapi import Depends, HTTPException
-    from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+    from fastapi.security import OAuth2PasswordBearer; from fastapi.security.oauth2 import OAuth2PasswordRequestForm
     from slowapi import _rate_limit_exceeded_handler
     from slowapi.errors import RateLimitExceeded
     from slowapi.middleware import SlowAPIMiddleware
@@ -177,3 +177,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
